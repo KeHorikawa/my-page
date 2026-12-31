@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>わたしの頁</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f6f3ec;
+      --text: #2c2a26;
+      --accent: #2f6b5e;
+      --line: #d5cfc1;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #1f2220;
+        --text: #ece8de;
+        --accent: #8fcbb9;
+        --line: #454a46;
+      }
+    }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Hiragino Sans", "Yu Gothic", sans-serif;
+      line-height: 1.8;
+    }
+    main {
+      max-width: 34rem;
+      margin: 0 auto;
+      padding: 4rem 1.5rem;
+    }
+    h1 {
+      margin: 0 0 2.5rem;
+      font-size: 2rem;
+    }
+    h2 {
+      margin: 2.5rem 0 0.5rem;
+      font-size: 1rem;
+      color: var(--accent);
+    }
+    ul {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    li {
+      padding: 0.6rem 0;
+      border-bottom: 1px solid var(--line);
+    }
+    p {
+      margin: 0;
+    }
+    .weather {
+      margin-bottom: 2.5rem;
+      padding: 1rem 1.2rem;
+      border: 1px solid var(--line);
+      border-radius: 0.5rem;
+    }
+    .weather h2 {
+      margin: 0;
+    }
+    .weather small,
+    .weather a {
+      font-size: 0.75rem;
+      color: var(--accent);
+    }
+    /* 下の端を歩く猫 */
+    main {
+      padding-bottom: 9rem;
+    }
+    #cat {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 72px;
+      height: 54px;
+      padding: 0;
+      border: 0;
+      background: none;
+      cursor: pointer;
+    }
+    #cat:focus-visible {
+      outline: 2px solid var(--accent);
+      border-radius: 0.5rem;
+    }
+    #cat svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+    #cat .leg {
+      transform-box: fill-box;
+      transform-origin: 50% 0;
+    }
+    #cat.walking .leg {
+      animation: step 0.35s ease-in-out infinite alternate;
+    }
+    #cat.walking .leg.back {
+      animation-direction: alternate-reverse;
+    }
+    #cat .tail {
+      transform-box: fill-box;
+      transform-origin: 100% 100%;
+      animation: sway 1.4s ease-in-out infinite alternate;
+    }
+    @keyframes step {
+      from { transform: rotate(-22deg); }
+      to { transform: rotate(22deg); }
+    }
+    @keyframes sway {
+      from { transform: rotate(-7deg); }
+      to { transform: rotate(9deg); }
+    }
+    #cat-says {
+      position: fixed;
+      bottom: 62px;
+      left: 0;
+      box-sizing: border-box;
+      max-width: min(18rem, calc(100vw - 16px));
+      padding: 0.5rem 0.9rem;
+      background: var(--bg);
+      border: 1px solid var(--accent);
+      border-radius: 0.8rem;
+      font-size: 0.85rem;
+      visibility: hidden;
+    }
+    #cat-says.open {
+      visibility: visible;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #cat .tail {
+        animation: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <!-- 頁を開くたびに Open-Meteo から取る。送るのは神戸の緯度と経度だけ -->
+    <section class="weather">
+      <h2>今日の神戸</h2>
+      <p id="weather" aria-live="polite">天気を見ています…</p>
+      <small id="weather-time"></small>
+      <a href="https://open-meteo.com/">天気: Open-Meteo</a>
+    </section>
+
+    <h1>わたしの頁</h1>
+
+    <h2>好きな物</h2>
+    <!-- 仮の内容。自分の好きな物に書きかえる -->
+    <ul>
+      <li>猫(仮)</li>
+      <li>散歩(仮)</li>
+      <li>あたたかいお茶(仮)</li>
+    </ul>
+
+    <h2>今作りたい物</h2>
+    <!-- 仮の内容。自分の作りたい物に書きかえる -->
+    <p>毎日のひとことを書きとめる小さな道具(仮)</p>
+
+    <h2>さいきんの覚え書き</h2>
+    <!-- memo.md の「水の猫が来た」から後を写したもの。下の端の猫も、ここから一つ選んで話す -->
+    <ul id="notes">
+      <li>2026-12-31 水の猫が来た</li>
+      <li>2026-12-31 作業と休みの窓ができた</li>
+      <li>2026-12-31 予定の猫が来た</li>
+      <li>2026-12-31 写真の日記ができた</li>
+      <li>2026-12-31 PDFの付箋ができた</li>
+      <li>2026-12-31 神戸の天気が出た</li>
+      <li>2026-12-31 頁の猫が歩いた</li>
+      <li>2026-12-31 猫が茶トラになった</li>
+      <li>2026-12-31 猫があくびで知らせる</li>
+    </ul>
+  </main>
+
+  <div id="cat-says" role="status"></div>
+  <button id="cat" type="button" aria-label="猫に話してもらう">
+    <!-- この場所で描いた茶トラ -->
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 48" aria-hidden="true">
+      <g class="tail" fill="none" stroke-width="4">
+        <path stroke="#ed993d" stroke-linecap="round" d="M14 24 C4 22 3 14 7 7"/>
+        <path stroke="#b3591a" stroke-dasharray="2.5 3.5" d="M14 24 C4 22 3 14 7 7"/>
+      </g>
+      <g fill="none" stroke-width="4.5" stroke-linecap="round">
+        <path class="leg back" stroke="#c77529" d="M20 31 V45"/>
+        <path class="leg back" stroke="#c77529" d="M39 31 V45"/>
+        <g class="leg"><path stroke="#ed993d" d="M25 31 V45"/><path stroke="#fff2db" d="M25 44 V45"/></g>
+        <g class="leg"><path stroke="#ed993d" d="M44 31 V45"/><path stroke="#fff2db" d="M44 44 V45"/></g>
+      </g>
+      <rect fill="#ed993d" x="12" y="19" width="37" height="16" rx="8"/>
+      <path fill="none" stroke="#b3591a" stroke-width="2.4" stroke-linecap="round" d="M20 20.5 V26 M26.5 20.5 V26 M33 20.5 V26 M39 20.5 V26"/>
+      <circle fill="#ed993d" cx="50" cy="17" r="9"/>
+      <path fill="#ed993d" stroke="#ed993d" stroke-width="1" stroke-linejoin="round" d="M42 13 L43 2 L50 9 Z M51 9 L57 2 L58.5 13 Z"/>
+      <path fill="none" stroke="#b3591a" stroke-width="1.3" stroke-linecap="round" d="M49 9.5 L49.3 12.2 M52 9 V12.6 M55 9.5 L54.7 12.2 M42 18 L44.5 18.2"/>
+      <ellipse cx="52.3" cy="21" rx="4.4" ry="3" fill="#fff2db"/>
+      <ellipse cx="49" cy="16" rx="1.4" ry="2.1" fill="#2e2926"/>
+      <ellipse cx="55" cy="16" rx="1.4" ry="2.1" fill="#2e2926"/>
+      <circle cx="52.3" cy="19.6" r="1" fill="#d9736b"/>
+    </svg>
+  </button>
+  <script>
+    // 天気の番号（WMO）を言葉にする
+    function weatherWord(code) {
+      if (code === 0) return "☀️ 快晴";
+      if (code === 1) return "🌤️ 晴れ";
+      if (code === 2) return "⛅ 晴れ時々くもり";
+      if (code === 3) return "☁️ くもり";
+      if (code === 45 || code === 48) return "🌫️ 霧";
+      if (code >= 51 && code <= 57) return "🌦️ 霧雨";
+      if (code >= 61 && code <= 67) return "🌧️ 雨";
+      if (code >= 71 && code <= 77) return "❄️ 雪";
+      if (code >= 80 && code <= 82) return "🌧️ にわか雨";
+      if (code === 85 || code === 86) return "❄️ にわか雪";
+      if (code >= 95) return "⛈️ 雷雨";
+      return "天気は分かりません";
+    }
+
+    async function showWeather() {
+      const line = document.getElementById("weather");
+      const time = document.getElementById("weather-time");
+      const url = "https://api.open-meteo.com/v1/forecast?latitude=34.69&longitude=135.20"
+        + "&current=temperature_2m&daily=weather_code,temperature_2m_max,temperature_2m_min"
+        + "&timezone=Asia%2FTokyo&forecast_days=1";
+      try {
+        const answer = await fetch(url, { cache: "no-store", signal: AbortSignal.timeout(10000) });
+        if (!answer.ok) throw new Error(answer.status);
+        const { current, daily } = await answer.json();
+        const deg = (n) => Math.round(n) + "℃";
+        line.textContent = `${weatherWord(daily.weather_code[0])}　いま ${deg(current.temperature_2m)}`
+          + `（最高 ${deg(daily.temperature_2m_max[0])}・最低 ${deg(daily.temperature_2m_min[0])}）`;
+        time.textContent = current.time.slice(11) + " の気温";
+      } catch {
+        line.textContent = "天気が取れませんでした。ネットのつながりを見て、開き直してね。";
+      }
+    }
+    showWeather();
+
+    // 下の端を行ったり来たりする猫。押すと止まって、覚え書きを一つ話す
+    (function () {
+      const cat = document.getElementById("cat");
+      const drawing = cat.querySelector("svg");
+      const says = document.getElementById("cat-says");
+      const still = matchMedia("(prefers-reduced-motion: reduce)");
+      const speed = 45; // 1秒に進む長さ（px）
+      let x = 0, direction = 1, before = null, last = "", timer = null;
+
+      const room = () => Math.max(0, document.documentElement.clientWidth - cat.offsetWidth);
+
+      function walk(now) {
+        const seconds = before === null ? 0 : Math.min(0.1, (now - before) / 1000);
+        before = now;
+        const walking = timer === null && !still.matches; // 話す間と「動きを減らす」設定の時は止まる
+        if (walking) x += direction * speed * seconds;
+        if (x >= room()) { x = room(); direction = -1; }
+        if (x <= 0) { x = 0; direction = 1; }
+        cat.classList.toggle("walking", walking);
+        cat.style.transform = `translateX(${x}px)`;
+        drawing.style.transform = `scaleX(${direction})`;
+        requestAnimationFrame(walk);
+      }
+
+      cat.addEventListener("click", () => {
+        const notes = [...document.querySelectorAll("#notes li")].map((li) => li.textContent.trim());
+        const others = notes.filter((note) => note !== last); // 続けて同じことは言わない
+        const from = others.length ? others : notes;
+        last = from[Math.floor(Math.random() * from.length)] ?? "まだ覚え書きがないよ";
+        says.textContent = last;
+        const widest = document.documentElement.clientWidth - says.offsetWidth - 8;
+        const middle = x + cat.offsetWidth / 2 - says.offsetWidth / 2;
+        says.style.left = Math.max(8, Math.min(middle, widest)) + "px";
+        says.classList.add("open");
+        clearTimeout(timer);
+        timer = setTimeout(() => {
+          says.classList.remove("open");
+          timer = null;
+        }, 5000);
+      });
+
+      requestAnimationFrame(walk);
+    })();
+  </script>
+</body>
+</html>

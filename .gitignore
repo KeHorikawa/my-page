@@ -1,0 +1,10 @@
+memo.md
+.build/
+node_modules/
+.DS_Store
+build/
+kyou/
+nikki/
+yomu/
+fusen.html
+yotei.txt
